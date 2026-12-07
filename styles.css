@@ -1935,3 +1935,108 @@ a {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE (FONT LEBIH KECIL & JARAK LEGA DI HP)
+   ========================================================================== */
+   @media (max-width: 768px) {
+    html {
+      font-size: 13.5px;
+    }
+  
+    .container {
+      padding: 0 1.15rem;
+    }
+  
+    .navbar-inner {
+      height: 62px;
+    }
+  
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+    }
+  
+    .brand-name {
+      font-size: 1.3rem;
+    }
+  
+    .section {
+      padding: 2.85rem 0;
+    }
+  
+    .section-header {
+      margin-bottom: 1.85rem;
+    }
+  
+    .section-title {
+      font-size: 1.65rem;
+    }
+  
+    /* Hero Section */
+    .hero {
+      padding: 2.25rem 0 4.5rem;
+    }
+  
+    .hero-title {
+      font-size: 1.85rem;
+      line-height: 1.18;
+    }
+  
+    .hero-subtitle {
+      font-size: 0.95rem;
+      margin-bottom: 1.35rem;
+    }
+  
+    .hero-cta-group {
+      flex-direction: column;
+    }
+  
+    .hero-cta-group .btn {
+      width: 100%;
+    }
+  
+    .floating-badge-card {
+      display: none;
+    }
+  
+    /* Susun Kartu 1 Kolom dengan Jarak Bersih */
+    .category-grid,
+    .product-grid,
+    .features-grid,
+    .steps-grid,
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+  
+    .product-media {
+      height: 145px;
+    }
+  
+    /* Ringkaskan Tombol WhatsApp Melayang di Pojok Bawah */
+    .floating-wa {
+      padding: 0.75rem;
+      right: 1rem;
+      bottom: 1rem;
+    }
+  
+    .floating-wa-text {
+      display: none;
+    }
+  
+    /* Modal & Admin Dashboard */
+    .detail-modal-card,
+    .admin-modal-card {
+      padding: 1.25rem;
+    }
+  
+    .admin-modal-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }

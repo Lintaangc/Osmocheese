@@ -8,10 +8,19 @@
 
   const STORAGE_KEYS = {
     PRODUCTS: 'osmocheese_products_v1',
+    CATEGORIES: 'osmocheese_categories_v1',
     TESTIMONIALS: 'osmocheese_testimonials_v1',
     SETTINGS: 'osmocheese_settings_v1',
     ADMIN_SESSION: 'osmocheese_admin_logged_in'
   };
+  
+  const DEFAULT_CATEGORIES = [
+    { id: 'cat-canva', name: 'Canva Premium', description: 'Akses penuh elemen, font, dan fitur desain Pro' },
+    { id: 'cat-editing', name: 'Editing Apps', description: 'CapCut Pro & aplikasi edit foto/video aesthetic' },
+    { id: 'cat-streaming', name: 'Streaming & Entertainment', description: 'Hiburan musik & film favorit bebas iklan' },
+    { id: 'cat-templates', name: 'Digital Templates', description: 'Planner, Notion, CV & template feed Instagram' },
+    { id: 'cat-other', name: 'Other Digital Products', description: 'Berbagai kebutuhan digital pilihan lainnya' }
+  ];
 
   // Default Store Settings (Editable via Admin Dashboard without touching code)
   const DEFAULT_SETTINGS = {
@@ -149,6 +158,7 @@
 
   // Application State
   let products = [];
+  let categories = [];
   let testimonials = [];
   let settings = { ...DEFAULT_SETTINGS };
   let activeCategoryFilter = 'All';
@@ -248,6 +258,34 @@
         settings = { ...DEFAULT_SETTINGS, ...savedSettings };
       }
     } catch (_) {}
+    // Load Categories
+    try {
+      const savedCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || 'null');
+      categories = Array.isArray(savedCategories) && savedCategories.length > 0
+        ? savedCategories
+        : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+    } catch (_) {
+      categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+    }
+
+    if (supabaseClient) {
+      try {
+        const { data, error } = await supabaseClient
+          .from('categories')
+          .select('*')
+          .order('created_at', { ascending: true });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          categories = data.map((row) => ({
+            id: row.id,
+            name: row.name,
+            description: row.description || ''
+          }));
+          localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+        } else if (!error && Array.isArray(data) && data.length === 0) {
+          await supabaseClient.from('categories').insert(DEFAULT_CATEGORIES);
+        }
+      } catch (_) {}
+    }
 
     initSupabaseIfConfigured();
 
@@ -324,6 +362,10 @@
     localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
   }
 
+  async function persistCategories() {
+    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+  }
+
   async function persistTestimonials() {
     localStorage.setItem(STORAGE_KEYS.TESTIMONIALS, JSON.stringify(testimonials));
   }
@@ -346,13 +388,104 @@
     if (igHandle) igHandle.textContent = settings.instagramHandle || '@osmocheese';
   }
 
-  function updateCategoryCounts() {
-    const countEls = document.querySelectorAll('[data-count-for]');
-    countEls.forEach((el) => {
-      const cat = el.getAttribute('data-count-for');
-      const count = products.filter((p) => p.category === cat).length;
-      el.textContent = `${count} Produk`;
-    });
+  function renderCategoryCards() {
+    const grid = document.getElementById('categoryGrid');
+    if (!grid) return;
+
+    grid.innerHTML = categories
+      .map((cat) => {
+        const count = products.filter((p) => p.category === cat.name).length;
+        return `
+          <button type="button" class="category-card" data-category="${escapeHtml(cat.name)}">
+            <div class="cat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>${escapeHtml(cat.name)}</h3>
+            <p>${escapeHtml(cat.description)}</p>
+            <span class="cat-count">${count} Produk</span>
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  function renderCategoryFilterPills() {
+    const container = document.getElementById('categoryFilterPills');
+    if (!container) return;
+
+    const allPill = `<button type="button" class="filter-pill ${activeCategoryFilter === 'All' ? 'active' : ''}" data-filter="All">All Products</button>`;
+    const catPills = categories
+      .map(
+        (cat) => `
+        <button type="button" class="filter-pill ${activeCategoryFilter === cat.name ? 'active' : ''}" data-filter="${escapeHtml(cat.name)}">
+          ${escapeHtml(cat.name)}
+        </button>
+      `
+      )
+      .join('');
+
+    container.innerHTML = allPill + catPills;
+  }
+
+  function renderProductCategoryOptions() {
+    const select = document.getElementById('prodCategory');
+    if (!select) return;
+    const currentVal = select.value;
+    select.innerHTML = categories
+      .map((cat) => `<option value="${escapeHtml(cat.name)}">${escapeHtml(cat.name)}</option>`)
+      .join('');
+    if (currentVal && categories.some((c) => c.name === currentVal)) {
+      select.value = currentVal;
+    }
+  }
+
+  function renderAdminCategoriesList() {
+    const list = document.getElementById('adminCategoriesList');
+    if (!list) return;
+
+    if (categories.length === 0) {
+      list.innerHTML = `<p class="text-sm text-muted">Belum ada kategori tersimpan.</p>`;
+      return;
+    }
+
+    list.innerHTML = categories
+      .map((cat) => {
+        const count = products.filter((p) => p.category === cat.name).length;
+        return `
+          <div class="admin-testi-item">
+            <div>
+              <strong>${escapeHtml(cat.name)}</strong> <span class="text-sm text-muted">(${count} produk)</span>
+              <p class="text-sm mt-2">${escapeHtml(cat.description)}</p>
+            </div>
+            <button type="button" class="btn-xs danger" data-delete-category="${escapeHtml(cat.id)}">Hapus</button>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  async function deleteCategoryById(catId) {
+    const target = categories.find((c) => c.id === catId);
+    if (!target) return;
+    if (!confirm(`Hapus kategori "${target.name}"?`)) return;
+
+    categories = categories.filter((c) => c.id !== catId);
+    await persistCategories();
+
+    if (supabaseClient) {
+      try {
+        await supabaseClient.from('categories').delete().eq('id', catId);
+      } catch (_) {}
+    }
+
+    if (activeCategoryFilter === target.name) {
+      activeCategoryFilter = 'All';
+    }
+
+    refreshAllViews();
+    showToast('Kategori berhasil dihapus.');
   }
 
   function createProductCardHTML(product) {
@@ -488,13 +621,16 @@
 
   function refreshAllViews() {
     applyStoreSettingsToUI();
-    updateCategoryCounts();
+    renderCategoryCards();
+    renderCategoryFilterPills();
+    renderProductCategoryOptions();
     renderBestSellers();
     renderAllProducts();
     renderTestimonials();
     if (isAdminAuthenticated) {
       renderAdminOverview();
       renderAdminProductsTable();
+      renderAdminCategoriesList();
       renderAdminTestimonialsList();
     }
   }
@@ -900,19 +1036,19 @@
       }
     });
 
-    // Category Cards -> Smooth scroll & filter catalog
-    document.querySelectorAll('.category-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const cat = card.getAttribute('data-category');
-        activeCategoryFilter = cat;
-        document.querySelectorAll('.filter-pill').forEach((pill) => {
-          pill.classList.toggle('active', pill.getAttribute('data-filter') === cat);
-        });
+    // Category Cards -> Smooth scroll & filter catalog (Delegated)
+    const categoryGrid = document.getElementById('categoryGrid');
+    if (categoryGrid) {
+      categoryGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.category-card');
+        if (!card) return;
+        activeCategoryFilter = card.getAttribute('data-category');
+        renderCategoryFilterPills();
         renderAllProducts();
         const productsSection = document.getElementById('products');
         if (productsSection) productsSection.scrollIntoView({ behavior: 'smooth' });
       });
-    });
+    }
 
     // Search Input
     const searchInput = document.getElementById('productSearchInput');
@@ -923,16 +1059,52 @@
       });
     }
 
-    // Filter Pills
-    document.querySelectorAll('.filter-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
+    // Filter Pills (Delegated)
+    const filterPillsContainer = document.getElementById('categoryFilterPills');
+    if (filterPillsContainer) {
+      filterPillsContainer.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
         activeCategoryFilter = pill.getAttribute('data-filter');
-        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
+        renderCategoryFilterPills();
         renderAllProducts();
       });
-    });
+    }
 
+    // Add Category Form
+    const categoryForm = document.getElementById('categoryForm');
+    if (categoryForm) {
+      categoryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('catNameInput').value.trim();
+        const description = document.getElementById('catDescInput').value.trim();
+        if (!name) return;
+
+        if (categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+          showToast('Kategori dengan nama tersebut sudah ada.');
+          return;
+        }
+
+        const newCat = {
+          id: 'cat-' + Date.now(),
+          name,
+          description: description || `Koleksi produk ${name}`
+        };
+
+        categories.push(newCat);
+        await persistCategories();
+
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from('categories').insert(newCat);
+          } catch (_) {}
+        }
+
+        categoryForm.reset();
+        refreshAllViews();
+        showToast(`Kategori "${name}" berhasil ditambahkan!`);
+      });
+    }
     // Reset Filter Button
     const resetBtn = document.getElementById('resetFilterBtn');
     if (resetBtn) {
@@ -989,6 +1161,12 @@
         }
         refreshAllViews();
         showToast('Testimoni dihapus.');
+      }
+
+      // Tempelkan kode baru ini tepat di bawahnya:
+      const deleteCatId = e.target.getAttribute('data-delete-category');
+      if (deleteCatId) {
+        deleteCategoryById(deleteCatId);
       }
     });
 
