@@ -15,12 +15,12 @@
 
   // Default Store Settings (Editable via Admin Dashboard without touching code)
   const DEFAULT_SETTINGS = {
-    whatsappNumber: '6281234567890',
+    whatsappNumber: '6282354921009',
     instagramHandle: '@osmocheese',
     instagramUrl: 'https://instagram.com/osmocheese',
     heroTagline: 'Curated Ocean Blue Digital Boutique',
-    supabaseUrl: '',
-    supabaseAnonKey: ''
+    supabaseUrl: 'https://hxruxlmaxoquxuqayshq.supabase.co/rest/v1/',
+    supabaseAnonKey: 'sb_publishable_WV35fiJoh1Gn5Wikz6UAzg_ZNrpHzQl'
   };
 
   // Clean Initial Product Catalog (No exaggerated claims; easily editable in Admin Dashboard)
