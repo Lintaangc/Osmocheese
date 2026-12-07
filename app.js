@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OSMOCHEESE — PASTEL BABY-BLUE DIGITAL STORE
-   Full Storefront, Dynamic Hero Showcase, WhatsApp Checkout & Admin Management
+   OSMOCHEESE — OCEAN BLUE DIGITAL STORE
+   Full Storefront, WhatsApp Direct Checkout & Dynamic Admin Management
    ========================================================================== */
 
    (function () {
@@ -27,7 +27,7 @@
       whatsappNumber: '6282354921009',
       instagramHandle: '@osmocheese',
       instagramUrl: 'https://instagram.com/osmocheese',
-      heroTagline: 'Curated Pastel Blue Digital Boutique',
+      heroTagline: 'Curated Ocean Blue Digital Boutique',
       supabaseUrl: 'https://hxruxlmaxoquxuqayshq.supabase.co',
       supabaseAnonKey: 'sb_publishable_WV35fiJoh1Gn5Wikz6UAzg_ZNrpHzQl'
     };
@@ -82,9 +82,9 @@
       },
       {
         id: 'prod-lightroom-presets',
-        name: 'Pastel Sky Lightroom Presets',
+        name: 'Ocean Breeze Lightroom Presets',
         category: 'Editing Apps',
-        description: 'Koleksi 15 preset foto bernuansa biru pastel lembut dan clean aesthetic untuk feed Instagram yang harmonis.',
+        description: 'Koleksi 15 preset foto bernuansa biru laut lembut dan clean aesthetic untuk feed Instagram yang harmonis.',
         price: 19000,
         duration: 'Lifetime File',
         variants: [
@@ -112,7 +112,7 @@
       },
       {
         id: 'prod-notion-planner',
-        name: 'Aesthetic Pastel Digital Planner',
+        name: 'Aesthetic Ocean Digital Planner',
         category: 'Digital Templates',
         description: 'Template Notion & PDF Planner serbaguna untuk mengatur jadwal kuliah, keuangan pribadi, habit tracker, dan to-do list.',
         price: 25000,
@@ -123,13 +123,13 @@
         ],
         image: '',
         available: true,
-        bestSeller: false
+        bestSeller: true
       },
       {
         id: 'prod-ig-feed-kit',
         name: 'Instagram Soft Blue Feed Kit',
         category: 'Digital Templates',
-        description: '30 template Canva siap edit untuk feed dan story Instagram bertema minimalis biru pastel.',
+        description: '30 template Canva siap edit untuk feed dan story Instagram bertema minimalis biru lembut.',
         price: 29000,
         duration: 'Lifetime Access',
         variants: [
@@ -388,43 +388,6 @@
       if (igHandle) igHandle.textContent = settings.instagramHandle || '@osmocheese';
     }
   
-    // Dynamic Hero Showcase Card (Synced automatically with Best Sellers)
-    function renderHeroShowcase() {
-      const container = document.getElementById('heroShowcaseItems');
-      if (!container) return;
-  
-      const bestSellers = products.filter((p) => p.bestSeller && p.available);
-      const others = products.filter((p) => !p.bestSeller && p.available);
-      const featured = [...bestSellers, ...others].slice(0, 3);
-  
-      if (featured.length === 0) {
-        container.innerHTML = `<p class="text-sm text-muted">Katalog produk sedang diperbarui.</p>`;
-        return;
-      }
-  
-      container.innerHTML = featured
-        .map((prod) => {
-          const hasVariants = Array.isArray(prod.variants) && prod.variants.length > 0;
-          const activePrice = hasVariants ? prod.variants[0].price : prod.price;
-          const activeLabel = hasVariants ? prod.variants[0].label : prod.duration;
-          return `
-            <div class="showcase-row" data-action="detail" data-id="${escapeHtml(prod.id)}" title="Klik untuk melihat detail & varian">
-              <div class="row-left">
-                <span class="row-dot"></span>
-                <div>
-                  <strong>${escapeHtml(prod.name)}</strong>
-                  <small>${escapeHtml(activeLabel)} • ${formatRupiah(activePrice)}</small>
-                </div>
-              </div>
-              <span class="row-badge ${prod.bestSeller ? 'blush' : ''}">
-                ${prod.bestSeller ? '✿ Best Seller' : 'Tersedia'}
-              </span>
-            </div>
-          `;
-        })
-        .join('');
-    }
-  
     function renderCategoryCards() {
       const grid = document.getElementById('categoryGrid');
       if (!grid) return;
@@ -580,7 +543,7 @@
           <div class="product-media" data-action="detail" data-id="${escapeHtml(product.id)}">
             ${mediaContent}
             <div class="product-badges">
-              ${product.bestSeller ? '<span class="badge-bestseller">✿ Best Seller</span>' : '<span></span>'}
+              ${product.bestSeller ? '<span class="badge-bestseller">✦ Best Seller</span>' : '<span></span>'}
               <span class="badge-stock ${product.available ? '' : 'out'}">
                 ${product.available ? 'Tersedia' : 'Habis'}
               </span>
@@ -679,7 +642,7 @@
                   <strong>${escapeHtml(t.name)}</strong>
                   <span>Membeli: ${escapeHtml(t.product)}</span>
                 </div>
-                <span class="row-badge blush">Verified Buyer</span>
+                <span class="row-badge">Verified Buyer</span>
               </div>
             </article>
           `
@@ -691,7 +654,6 @@
   
     function refreshAllViews() {
       applyStoreSettingsToUI();
-      renderHeroShowcase();
       renderCategoryCards();
       renderCategoryFilterPills();
       renderProductCategoryOptions();
@@ -883,7 +845,7 @@
             <tr>
               <td>
                 <strong>${escapeHtml(p.name)}</strong>
-                ${p.bestSeller ? '<span class="row-badge blush">Best Seller</span>' : ''}
+                ${p.bestSeller ? '<span class="row-badge">Best Seller</span>' : ''}
               </td>
               <td>${escapeHtml(p.category)}</td>
               <td>
@@ -1003,6 +965,7 @@
   
       await persistProducts();
   
+      // Sync to Supabase if configured
       if (supabaseClient) {
         try {
           await supabaseClient.from('products').upsert({
@@ -1121,5 +1084,332 @@
           if (productsSection) productsSection.scrollIntoView({ behavior: 'smooth' });
         });
       }
+  
+      // Search Input
+      const searchInput = document.getElementById('productSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderAllProducts();
+        });
+      }
+  
+      // Filter Pills
+      const filterPillsContainer = document.getElementById('categoryFilterPills');
+      if (filterPillsContainer) {
+        filterPillsContainer.addEventListener('click', (e) => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          activeCategoryFilter = pill.getAttribute('data-filter');
+          renderCategoryFilterPills();
+          renderAllProducts();
+        });
+      }
+  
+      // Add / Edit Category Form
+      const categoryForm = document.getElementById('categoryForm');
+      const cancelCatEditBtn = document.getElementById('cancelCategoryEditBtn');
+      if (cancelCatEditBtn) {
+        cancelCatEditBtn.addEventListener('click', resetCategoryForm);
+      }
+  
+      if (categoryForm) {
+        categoryForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const idInput = document.getElementById('editCategoryId');
+          const editId = idInput ? idInput.value.trim() : '';
+          const name = document.getElementById('catNameInput').value.trim();
+          const description = document.getElementById('catDescInput').value.trim();
+          if (!name) return;
+  
+          if (categories.some((c) => c.id !== editId && c.name.toLowerCase() === name.toLowerCase())) {
+            showToast('Kategori dengan nama tersebut sudah ada.');
+            return;
+          }
+  
+          if (editId) {
+            const existing = categories.find((c) => c.id === editId);
+            if (!existing) return;
+  
+            const oldName = existing.name;
+            existing.name = name;
+            existing.description = description || `Koleksi produk ${name}`;
+            await persistCategories();
+  
+            if (supabaseClient) {
+              try {
+                await supabaseClient
+                  .from('categories')
+                  .update({ name: existing.name, description: existing.description })
+                  .eq('id', editId);
+              } catch (_) {}
+            }
+  
+            if (oldName !== name) {
+              let productsChanged = false;
+              for (const prod of products) {
+                if (prod.category === oldName) {
+                  prod.category = name;
+                  productsChanged = true;
+                  if (supabaseClient) {
+                    try {
+                      await supabaseClient.from('products').update({ category: name }).eq('id', prod.id);
+                    } catch (_) {}
+                  }
+                }
+              }
+              if (productsChanged) await persistProducts();
+              if (activeCategoryFilter === oldName) activeCategoryFilter = name;
+            }
+  
+            resetCategoryForm();
+            refreshAllViews();
+            showToast(`Kategori "${name}" berhasil diperbarui!`);
+            return;
+          }
+  
+          const newCat = {
+            id: 'cat-' + Date.now(),
+            name,
+            description: description || `Koleksi produk ${name}`
+          };
+  
+          categories.push(newCat);
+          await persistCategories();
+  
+          if (supabaseClient) {
+            try {
+              await supabaseClient.from('categories').insert(newCat);
+            } catch (_) {}
+          }
+  
+          resetCategoryForm();
+          refreshAllViews();
+          showToast(`Kategori "${name}" berhasil ditambahkan!`);
+        });
+      }
+  
+      // Reset Filter Button
+      const resetBtn = document.getElementById('resetFilterBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          searchQuery = '';
+          activeCategoryFilter = 'All';
+          if (searchInput) searchInput.value = '';
+          renderCategoryFilterPills();
+          renderAllProducts();
+        });
+      }
+  
+      // Delegated Clicks on Product Cards & Admin Buttons
+      document.addEventListener('click', (e) => {
+        const actionEl = e.target.closest('[data-action]');
+        if (actionEl) {
+          const action = actionEl.getAttribute('data-action');
+          const id = actionEl.getAttribute('data-id');
+          const product = products.find((p) => p.id === id);
+          if (!product) return;
+  
+          if (action === 'detail') {
+            openProductDetailModal(id);
+          } else if (action === 'buy' && product.available) {
+            const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
+            const variantLabel = hasVariants ? product.variants[0].label : product.duration;
+            const priceFormatted = hasVariants
+              ? formatRupiah(product.variants[0].price)
+              : formatRupiah(product.price);
+            openWhatsAppUrl(buildWhatsAppOrderUrl(product.name, priceFormatted, variantLabel));
+          }
+        }
+  
+        const editId = e.target.getAttribute('data-admin-edit');
+        if (editId) {
+          const prod = products.find((p) => p.id === editId);
+          if (prod) openProductEditor(prod);
+        }
+  
+        const deleteId = e.target.getAttribute('data-admin-delete');
+        if (deleteId) {
+          deleteProductById(deleteId);
+        }
+  
+        const deleteTestiId = e.target.getAttribute('data-delete-testi');
+        if (deleteTestiId) {
+          testimonials = testimonials.filter((t) => t.id !== deleteTestiId);
+          persistTestimonials();
+          if (supabaseClient) {
+            supabaseClient.from('testimonials').delete().eq('id', deleteTestiId).then(() => {});
+          }
+          refreshAllViews();
+          showToast('Testimoni dihapus.');
+        }
+  
+        const editCatId = e.target.getAttribute('data-edit-category');
+        if (editCatId) {
+          startEditCategory(editCatId);
+        }
+  
+        const deleteCatId = e.target.getAttribute('data-delete-category');
+        if (deleteCatId) {
+          deleteCategoryById(deleteCatId);
+        }
+      });
+  
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+  
+      // Product Detail Modal Close
+      const closeDetailBtn = document.getElementById('closeDetailModalBtn');
+      const detailModal = document.getElementById('productDetailModal');
+      if (closeDetailBtn) closeDetailBtn.addEventListener('click', closeProductDetailModal);
+      if (detailModal) {
+        detailModal.addEventListener('click', (e) => {
+          if (e.target === detailModal) closeProductDetailModal();
+        });
+      }
+  
+      // Admin Portal Open/Close
+      const openAdminBtn = document.getElementById('openAdminPortalBtn');
+      const closeAdminBtn = document.getElementById('closeAdminModalBtn');
+      const adminModal = document.getElementById('adminPortalModal');
+      if (openAdminBtn) openAdminBtn.addEventListener('click', openAdminPortal);
+      if (closeAdminBtn) closeAdminBtn.addEventListener('click', closeAdminPortal);
+      if (adminModal) {
+        adminModal.addEventListener('click', (e) => {
+          if (e.target === adminModal) closeAdminPortal();
+        });
+      }
+  
+      // Admin Login Form
+      const loginForm = document.getElementById('adminLoginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('adminEmailInput').value.trim();
+          const password = document.getElementById('adminPasswordInput').value;
+          const errEl = document.getElementById('adminLoginError');
+          errEl.classList.add('hidden');
+  
+          if (supabaseClient) {
+            try {
+              const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+              if (!error && data.session) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+                syncAdminAuthUI();
+                showToast('Login Supabase Admin berhasil!');
+                return;
+              }
+            } catch (_) {}
+          }
+  
+          if (email === 'mocheezeu@gmail.com' && password === 'mozaikaja26') {
+            isAdminAuthenticated = true;
+            sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+            syncAdminAuthUI();
+            showToast('Selamat datang di Admin Dashboard!');
+          } else {
+            errEl.textContent = 'Email atau password administrator salah.';
+            errEl.classList.remove('hidden');
+          }
+        });
+      }
+  
+      // Admin Logout
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          isAdminAuthenticated = false;
+          sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+          if (supabaseClient) {
+            try { await supabaseClient.auth.signOut(); } catch (_) {}
+          }
+          syncAdminAuthUI();
+          showToast('Berhasil logout dari Admin Portal.');
+        });
+      }
+  
+      // Admin Tabs Navigation
+      document.querySelectorAll('.admin-tab').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          const targetTab = tabBtn.getAttribute('data-admin-tab');
+          document.querySelectorAll('.admin-tab').forEach((b) => b.classList.remove('active'));
+          tabBtn.classList.add('active');
+  
+          document.querySelectorAll('.admin-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${targetTab}`);
+          });
+  
+          if (targetTab === 'categories') {
+            renderAdminCategoriesList();
+          }
+        });
+      });
+  
+      // Add / Edit Product Controls
+      const showAddBtn = document.getElementById('showAddProductFormBtn');
+      const cancelEditBtn = document.getElementById('cancelProductEditBtn');
+      const productForm = document.getElementById('productEditorForm');
+      if (showAddBtn) showAddBtn.addEventListener('click', () => openProductEditor(null));
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeProductEditor);
+      if (productForm) productForm.addEventListener('submit', saveProductFromForm);
+  
+      // Testimonial Form
+      const testiForm = document.getElementById('testimonialForm');
+      if (testiForm) {
+        testiForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const newTesti = {
+            id: 'testi-' + Date.now(),
+            name: document.getElementById('testiName').value.trim(),
+            product: document.getElementById('testiProduct').value.trim(),
+            message: document.getElementById('testiMessage').value.trim()
+          };
+          testimonials.unshift(newTesti);
+          await persistTestimonials();
+  
+          if (supabaseClient) {
+            try {
+              await supabaseClient.from('testimonials').insert(newTesti);
+            } catch (_) {}
+          }
+  
+          testiForm.reset();
+          refreshAllViews();
+          showToast('Testimoni pelanggan berhasil ditambahkan!');
+        });
+      }
+  
+      // Store & Database Settings Form
+      const settingsForm = document.getElementById('storeSettingsForm');
+      if (settingsForm) {
+        settingsForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          settings.whatsappNumber = document.getElementById('settingWaNumber').value.trim();
+          settings.instagramHandle = document.getElementById('settingIgHandle').value.trim();
+          settings.instagramUrl = document.getElementById('settingIgUrl').value.trim();
+          settings.heroTagline = document.getElementById('settingHeroTagline').value.trim();
+          settings.supabaseUrl = document.getElementById('settingSupabaseUrl').value.trim();
+          settings.supabaseAnonKey = document.getElementById('settingSupabaseKey').value.trim();
+  
+          persistSettings();
+          await loadInitialData();
+          refreshAllViews();
+          showToast('Pengaturan toko & WhatsApp berhasil disimpan!');
+        });
+      }
     }
-  })
+  
+    // Boot Application
+    document.addEventListener('DOMContentLoaded', async () => {
+      bindEvents();
+      await loadInitialData();
+      refreshAllViews();
+    });
+  })();
