@@ -818,6 +818,7 @@
               </div>
 
               <form id="categoryForm" class="editor-card">
+                <input type="hidden" id="editCategoryId" />
                 <div class="form-grid-2">
                   <div class="form-group">
                     <label for="catNameInput">Nama Kategori *</label>
@@ -828,11 +829,11 @@
                     <input type="text" id="catDescInput" required placeholder="Contoh: Akses aplikasi AI produktivitas" />
                   </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm">+ Tambah Kategori</button>
+                <div class="table-actions">
+                  <button type="submit" class="btn btn-primary btn-sm" id="categorySubmitBtn">+ Tambah Kategori</button>
+                  <button type="button" class="btn btn-secondary btn-sm hidden" id="cancelCategoryEditBtn">Batal Edit</button>
+                </div>
               </form>
-
-              <div id="adminCategoriesList" class="admin-testi-list"></div>
-            </div>
 
         <!-- TAB 3: TESTIMONIALS -->
         <div class="admin-panel hidden" id="tab-testimonials">
