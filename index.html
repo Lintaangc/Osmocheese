@@ -255,70 +255,7 @@
         </div>
 
         <div class="category-grid" id="categoryGrid">
-          <!-- Category 1 -->
-          <button type="button" class="category-card" data-category="Canva Premium">
-            <div class="cat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Canva Premium</h3>
-            <p>Akses penuh elemen, font, dan fitur desain Pro</p>
-            <span class="cat-count" data-count-for="Canva Premium">0 Produk</span>
-          </button>
-
-          <!-- Category 2 -->
-          <button type="button" class="category-card" data-category="Editing Apps">
-            <div class="cat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <rect x="3" y="5" width="18" height="14" rx="3"/>
-                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
-              </svg>
-            </div>
-            <h3>Editing Apps</h3>
-            <p>CapCut Pro &amp; aplikasi edit foto/video aesthetic</p>
-            <span class="cat-count" data-count-for="Editing Apps">0 Produk</span>
-          </button>
-
-          <!-- Category 3 -->
-          <button type="button" class="category-card" data-category="Streaming &amp; Entertainment">
-            <div class="cat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path d="M9 18V6l11-2v12" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="6" cy="18" r="3"/>
-                <circle cx="17" cy="16" r="3"/>
-              </svg>
-            </div>
-            <h3>Streaming &amp; Entertainment</h3>
-            <p>Hiburan musik &amp; film favorit bebas iklan</p>
-            <span class="cat-count" data-count-for="Streaming & Entertainment">0 Produk</span>
-          </button>
-
-          <!-- Category 4 -->
-          <button type="button" class="category-card" data-category="Digital Templates">
-            <div class="cat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <rect x="4" y="3" width="16" height="18" rx="2.5"/>
-                <path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Digital Templates</h3>
-            <p>Planner, Notion, CV &amp; template feed Instagram</p>
-            <span class="cat-count" data-count-for="Digital Templates">0 Produk</span>
-          </button>
-
-          <!-- Category 5 -->
-          <button type="button" class="category-card" data-category="Other Digital Products">
-            <div class="cat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path d="M12 3C7.5 3 4 6.5 4 11c0 3.2 2 6 5 7.2V21h6v-2.8c3-1.2 5-4 5-7.2 0-4.5-3.5-8-8-8z"/>
-                <circle cx="12" cy="11" r="2.2" fill="currentColor" stroke="none"/>
-              </svg>
-            </div>
-            <h3>Other Digital Products</h3>
-            <p>Berbagai kebutuhan digital pilihan lainnya</p>
-            <span class="cat-count" data-count-for="Other Digital Products">0 Produk</span>
-          </button>
+          <!-- Populated dynamically via app.js -->
         </div>
       </div>
     </section>
@@ -367,12 +304,7 @@
           </div>
 
           <div class="filter-pills" id="categoryFilterPills" role="tablist" aria-label="Filter kategori produk">
-            <button type="button" class="filter-pill active" data-filter="All">All Products</button>
-            <button type="button" class="filter-pill" data-filter="Canva Premium">Canva Premium</button>
-            <button type="button" class="filter-pill" data-filter="Editing Apps">Editing Apps</button>
-            <button type="button" class="filter-pill" data-filter="Streaming &amp; Entertainment">Streaming &amp; Entertainment</button>
-            <button type="button" class="filter-pill" data-filter="Digital Templates">Digital Templates</button>
-            <button type="button" class="filter-pill" data-filter="Other Digital Products">Other Digital Products</button>
+            <!-- Populated dynamically via app.js -->
           </div>
         </div>
 
@@ -734,6 +666,7 @@
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-admin-tab="overview">Overview</button>
           <button type="button" class="admin-tab" data-admin-tab="products">Manage Products</button>
+          <button type="button" class="admin-tab" data-admin-tab="categories">Categories</button>
           <button type="button" class="admin-tab" data-admin-tab="testimonials">Testimonials</button>
           <button type="button" class="admin-tab" data-admin-tab="settings">Store &amp; Database Settings</button>
         </div>
@@ -875,6 +808,31 @@
             </table>
           </div>
         </div>
+            <!-- TAB CATEGORIES -->
+            <div class="admin-panel hidden" id="tab-categories">
+              <div class="panel-toolbar">
+                <div>
+                  <h4>Kelola Kategori Produk</h4>
+                  <p class="text-sm text-muted">Tambah atau hapus kategori yang tampil di halaman utama dan katalog.</p>
+                </div>
+              </div>
+
+              <form id="categoryForm" class="editor-card">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="catNameInput">Nama Kategori *</label>
+                    <input type="text" id="catNameInput" required placeholder="Contoh: AI Tools / E-Book" />
+                  </div>
+                  <div class="form-group">
+                    <label for="catDescInput">Deskripsi Singkat *</label>
+                    <input type="text" id="catDescInput" required placeholder="Contoh: Akses aplikasi AI produktivitas" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">+ Tambah Kategori</button>
+              </form>
+
+              <div id="adminCategoriesList" class="admin-testi-list"></div>
+            </div>
 
         <!-- TAB 3: TESTIMONIALS -->
         <div class="admin-panel hidden" id="tab-testimonials">
