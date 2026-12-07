@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osmocheese — Ocean Blue Digital Store</title>
+  <meta name="description" content="Osmocheese Digital Store — Your Digital World Starts Here. Canva Pro, CapCut Pro, Streaming Apps, dan Digital Templates terpercaya dengan harga terjangkau." />
+  <meta name="theme-color" content="#65B5D0" />
+
+  <!-- Google Fonts: Cormorant Garamond (Feminine Editorial) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Optional Supabase JS Client for Cloud Persistence -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Floating Ocean Bubbles Decoration -->
+  <div class="ocean-bubbles" aria-hidden="true">
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+    <span class="bubble b5"></span>
+    <span class="bubble b6"></span>
+  </div>
+
+  <!-- =========================================================
+       A. NAVBAR
+  ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Osmocheese Home">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Custom Pearl & Ocean Wave SVG Mark -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" fill="url(#logoGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M9 20.5C11.5 16.5 15 15 18 15C21 15 24.5 16.5 27 20.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7 24C10.5 21.5 14 20.5 18 20.5C22 20.5 25.5 21.5 29 24" stroke="#EAF7FC" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="18" cy="12" r="3" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A7D9EA"/>
+                <stop offset="0.55" stop-color="#65B5D0"/>
+                <stop offset="1" stop-color="#347F9D"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Osmocheese</span>
+          <span class="brand-sub">Ocean Digital Store</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#how-to-order" class="nav-link">How to Order</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm nav-wa-btn" id="navWhatsappBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#products" class="mobile-nav-link">Products</a>
+        <a href="#categories" class="mobile-nav-link">Categories</a>
+        <a href="#how-to-order" class="mobile-nav-link">How to Order</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <button type="button" class="btn btn-primary w-full mt-2" id="drawerWhatsappBtn">
+          Chat Admin via WhatsApp
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         B. HERO SECTION
+    ========================================================= -->
+    <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pearl-pill">
+            <span class="sparkle-dot"></span>
+            <span id="heroTaglineText">Curated Ocean Blue Digital Boutique</span>
+          </div>
+
+          <h1 class="hero-title">
+            Your Digital World <span class="serif-italic">Starts Here.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Discover your favorite digital products with affordable prices and a seamless shopping experience.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#products" class="btn btn-primary btn-lg">
+              <span>Explore Products</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary btn-lg" id="heroContactBtn">
+              <span>Contact Admin</span>
+            </button>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <span class="trust-icon">✦</span>
+              <span>Fast WhatsApp Order</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">✦</span>
+              <span>Friendly Support</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">✦</span>
+              <span>Trusted &amp; Secure</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Digital Product Mockup -->
+        <div class="hero-visual">
+          <div class="mockup-stack">
+            <!-- Floating Mini Card Top-Left -->
+            <div class="floating-badge-card badge-top">
+              <div class="mini-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="mini-label">Instant Access</p>
+                <p class="mini-val">Canva &amp; CapCut Pro</p>
+              </div>
+            </div>
+
+            <!-- Main Pearl Glass Device Mockup -->
+            <div class="pearl-showcase-card">
+              <div class="showcase-header">
+                <div class="window-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="showcase-tag">Osmocheese Pick</span>
+              </div>
+
+              <div class="showcase-banner">
+                <div class="shell-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M24 8C14 8 7 15.5 7 24.5C7 31 12.5 36.5 24 38C35.5 36.5 41 31 41 24.5C41 15.5 34 8 24 8Z" fill="rgba(255,255,255,0.45)" stroke="#FFFFFF" stroke-width="1.6"/>
+                    <path d="M24 8V38M16 10.5L21 37.5M32 10.5L27 37.5M10 17L18 36M38 17L30 36" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="24" cy="27" r="3.5" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <h3>Aesthetic Creative Suite</h3>
+                <p>Design, Edit &amp; Stream Effortlessly</p>
+              </div>
+
+              <div class="showcase-items">
+                <div class="showcase-row">
+                  <div class="row-left">
+                    <span class="row-dot"></span>
+                    <div>
+                      <strong>Canva Pro</strong>
+                      <small>All Premium Templates &amp; Fonts</small>
+                    </div>
+                  </div>
+                  <span class="row-badge">Popular</span>
+                </div>
+                <div class="showcase-row">
+                  <div class="row-left">
+                    <span class="row-dot"></span>
+                    <div>
+                      <strong>CapCut Pro</strong>
+                      <small>Pro Effects &amp; HD Export</small>
+                    </div>
+                  </div>
+                  <span class="row-badge">Best Seller</span>
+                </div>
+                <div class="showcase-row">
+                  <div class="row-left">
+                    <span class="row-dot"></span>
+                    <div>
+                      <strong>Digital Planner Kit</strong>
+                      <small>iPad &amp; GoodNotes Ready</small>
+                    </div>
+                  </div>
+                  <span class="row-badge">New</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Mini Card Bottom-Right -->
+            <div class="floating-badge-card badge-bottom">
+              <div class="mini-icon-circle pearl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20 7L9 18l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="mini-label">Direct Checkout</p>
+                <p class="mini-val">1-Click WhatsApp Order</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimalist Layered Ocean Wave Divider -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" fill="none" preserveAspectRatio="none">
+          <path d="M0 48C240 96 480 0 720 48C960 96 1200 16 1440 56V110H0V48Z" fill="#FFFFFF" fill-opacity="0.55"/>
+          <path d="M0 68C280 20 560 105 840 62C1120 19 1280 72 1440 48V110H0V68Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         C. CATEGORY SECTION
+    ========================================================= -->
+    <section class="section bg-white" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Browse Collections</span>
+          <h2 class="section-title">Curated Digital Categories</h2>
+          <p class="section-desc">Pilih kategori kebutuhan digitalmu untuk menyaring katalog produk secara instan.</p>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <!-- Category 1 -->
+          <button type="button" class="category-card" data-category="Canva Premium">
+            <div class="cat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Canva Premium</h3>
+            <p>Akses penuh elemen, font, dan fitur desain Pro</p>
+            <span class="cat-count" data-count-for="Canva Premium">0 Produk</span>
+          </button>
+
+          <!-- Category 2 -->
+          <button type="button" class="category-card" data-category="Editing Apps">
+            <div class="cat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Editing Apps</h3>
+            <p>CapCut Pro &amp; aplikasi edit foto/video aesthetic</p>
+            <span class="cat-count" data-count-for="Editing Apps">0 Produk</span>
+          </button>
+
+          <!-- Category 3 -->
+          <button type="button" class="category-card" data-category="Streaming &amp; Entertainment">
+            <div class="cat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 18V6l11-2v12" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="17" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3>Streaming &amp; Entertainment</h3>
+            <p>Hiburan musik &amp; film favorit bebas iklan</p>
+            <span class="cat-count" data-count-for="Streaming & Entertainment">0 Produk</span>
+          </button>
+
+          <!-- Category 4 -->
+          <button type="button" class="category-card" data-category="Digital Templates">
+            <div class="cat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="4" y="3" width="16" height="18" rx="2.5"/>
+                <path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Digital Templates</h3>
+            <p>Planner, Notion, CV &amp; template feed Instagram</p>
+            <span class="cat-count" data-count-for="Digital Templates">0 Produk</span>
+          </button>
+
+          <!-- Category 5 -->
+          <button type="button" class="category-card" data-category="Other Digital Products">
+            <div class="cat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3C7.5 3 4 6.5 4 11c0 3.2 2 6 5 7.2V21h6v-2.8c3-1.2 5-4 5-7.2 0-4.5-3.5-8-8-8z"/>
+                <circle cx="12" cy="11" r="2.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Other Digital Products</h3>
+            <p>Berbagai kebutuhan digital pilihan lainnya</p>
+            <span class="cat-count" data-count-for="Other Digital Products">0 Produk</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         D. BEST SELLER SECTION
+    ========================================================= -->
+    <section class="section bg-ice" id="best-seller">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Most Loved</span>
+          <h2 class="section-title">Best Seller Products</h2>
+          <p class="section-desc">Produk digital favorit pelanggan Osmocheese dengan pemesanan tercepat.</p>
+        </div>
+
+        <div class="product-grid" id="bestSellerGrid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         E. ALL PRODUCTS SECTION
+    ========================================================= -->
+    <section class="section bg-white" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Complete Catalog</span>
+          <h2 class="section-title">All Digital Products</h2>
+          <p class="section-desc">Temukan produk digital yang kamu butuhkan, pilih varian durasi, dan pesan langsung via WhatsApp.</p>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="catalog-controls">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="productSearchInput"
+              placeholder="Cari produk (misal: Canva Pro, CapCut, Planner)..."
+              aria-label="Cari produk digital"
+            />
+          </div>
+
+          <div class="filter-pills" id="categoryFilterPills" role="tablist" aria-label="Filter kategori produk">
+            <button type="button" class="filter-pill active" data-filter="All">All Products</button>
+            <button type="button" class="filter-pill" data-filter="Canva Premium">Canva Premium</button>
+            <button type="button" class="filter-pill" data-filter="Editing Apps">Editing Apps</button>
+            <button type="button" class="filter-pill" data-filter="Streaming &amp; Entertainment">Streaming &amp; Entertainment</button>
+            <button type="button" class="filter-pill" data-filter="Digital Templates">Digital Templates</button>
+            <button type="button" class="filter-pill" data-filter="Other Digital Products">Other Digital Products</button>
+          </div>
+        </div>
+
+        <!-- All Products Grid -->
+        <div class="product-grid" id="allProductsGrid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="emptyProductsState">
+          <div class="empty-icon">🐚</div>
+          <h3>Produk tidak ditemukan</h3>
+          <p>Coba kata kunci pencarian lain atau pilih kategori "All Products".</p>
+          <button type="button" class="btn btn-secondary btn-sm mt-3" id="resetFilterBtn">Reset Pencarian</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         F. WHY CHOOSE US
+    ========================================================= -->
+    <section class="section bg-ocean-soft" id="why-us">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The Osmocheese Promise</span>
+          <h2 class="section-title">Why Choose Us</h2>
+          <p class="section-desc">Pengalaman belanja produk digital yang nyaman, ramah, dan terpercaya.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Affordable Prices</h3>
+            <p>Harga ramah di kantong pelajar, mahasiswa, dan kreator konten.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Fast Response</h3>
+            <p>Admin responsif melayani pertanyaan dan pemesanan kamu dengan sigap.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Easy Ordering</h3>
+            <p>Tanpa registrasi rumit — cukup pilih produk dan langsung terhubung ke WhatsApp.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Friendly Customer Service</h3>
+            <p>Pelayanan hangat, sabar, dan siap membimbing sampai produk aktif digunakan.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Secure Transaction</h3>
+            <p>Transaksi transparan langsung bersama admin resmi Osmocheese.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         G. HOW TO ORDER
+    ========================================================= -->
+    <section class="section bg-white" id="how-to-order">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple 5-Step Flow</span>
+          <h2 class="section-title">How to Order</h2>
+          <p class="section-desc">Belanja produk digital di Osmocheese semudah mengirim pesan chat.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Choose Your Product</h3>
+            <p>Pilih produk digital yang kamu inginkan dari katalog kami.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Click Buy Now</h3>
+            <p>Tekan tombol pembelian pada produk dan pilih varian durasi.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Contact Admin</h3>
+            <p>Kamu akan langsung diarahkan ke WhatsApp admin dengan format pesanan otomatis.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">04</span>
+            <h3>Complete Payment</h3>
+            <p>Lanjutkan pembayaran bersama admin sesuai metode yang tersedia.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">05</span>
+            <h3>Receive Your Product</h3>
+            <p>Produk dikirim sesuai ketentuan yang berlaku dan siap kamu nikmati.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         H. TESTIMONIAL SECTION
+    ========================================================= -->
+    <section class="section bg-ice" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Customer Love</span>
+          <h2 class="section-title">Customer Testimonials</h2>
+          <p class="section-desc">Ulasan asli dari pelanggan Osmocheese yang dikelola langsung oleh admin.</p>
+        </div>
+
+        <!-- Rendered dynamically: displays honest placeholder until admin adds real customer reviews -->
+        <div id="testimonialsContainer"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         I. FAQ SECTION
+    ========================================================= -->
+    <section class="section bg-white" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-eyebrow">Need Help?</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">Jawaban cepat seputar cara pemesanan, pembayaran, dan layanan Osmocheese.</p>
+        </div>
+
+        <div class="faq-list" id="faqAccordion">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Bagaimana cara membeli produk?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Pilih produk yang kamu inginkan di katalog Osmocheese, pilih varian durasi jika tersedia, lalu klik tombol <strong>Buy Now</strong>. Sistem akan otomatis membuat pesan pesanan dan mengarahkanmu ke WhatsApp admin.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Bagaimana cara melakukan pembayaran?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Setelah terhubung di WhatsApp, admin akan mengonfirmasi ketersediaan produk dan memberikan informasi metode pembayaran yang tersedia (seperti QRIS, transfer bank, atau e-wallet). Kirimkan bukti transfer agar pesanan segera diproses.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Berapa lama proses pengiriman?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Pesanan diproses secepat mungkin setelah pembayaran dikonfirmasi oleh admin pada jam operasional toko, umumnya dalam hitungan menit sesuai antrean dan jenis produk digital yang dipesan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Apakah produk memiliki garansi?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Ketentuan garansi mengikuti masing-masing jenis produk dan durasi yang dipilih. Admin akan menjelaskan detail ketentuan penggunaan dan garansi secara transparan sebelum transaksi dilakukan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Bagaimana jika mengalami kendala?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Jika kamu mengalami kendala saat aktivasi atau penggunaan produk, silakan langsung hubungi admin melalui WhatsApp dengan menyertakan detail pesananmu. Tim kami akan membantu menyelesaikan kendala dengan ramah.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Bagaimana cara menghubungi admin?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Kamu dapat menghubungi admin kapan saja dengan menekan tombol <strong>Contact Admin</strong>, tombol <strong>WhatsApp</strong> di bagian atas/bawah halaman, atau ikon WhatsApp melayang di pojok kanan bawah layar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       J. FOOTER
+  ========================================================= -->
+  <footer class="footer" id="contact">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+        <path d="M0 32C320 80 640 0 960 40C1200 70 1340 30 1440 20V80H0V32Z" fill="#EAF7FC"/>
+      </svg>
+    </div>
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="17" fill="url(#footerLogoGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M9 20.5C11.5 16.5 15 15 18 15C21 15 24.5 16.5 27 20.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="18" cy="12" r="3" fill="#FFFFFF"/>
+              <defs>
+                <linearGradient id="footerLogoGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A7D9EA"/>
+                  <stop offset="1" stop-color="#347F9D"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Osmocheese</span>
+            <span class="brand-sub">Ocean Blue Digital Store</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Toko produk digital pilihan dengan sentuhan estetika biru laut yang tenang, harga bersahabat, dan pemesanan cepat langsung via WhatsApp.
+        </p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill" id="footerIgLink">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="footerIgHandle">@osmocheese</span>
+          </a>
+          <button type="button" class="social-pill wa" id="footerWaBtn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/>
+            </svg>
+            <span>WhatsApp Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">All Products</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#how-to-order">How to Order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Store &amp; Admin</h4>
+        <ul>
+          <li><a href="#best-seller">Best Sellers</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><button type="button" class="link-btn" id="openAdminPortalBtn">Admin Portal</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Osmocheese Digital Store. All rights reserved.</p>
+      <p class="footer-note">Crafted with Ocean Blue Aesthetic</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" class="floating-wa" id="floatingWaBtn" aria-label="Chat Admin di WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+    </svg>
+    <span class="floating-wa-text">Order via WA</span>
+  </button>
+
+  <!-- =========================================================
+       PRODUCT DETAIL MODAL
+  ========================================================= -->
+  <div class="modal-backdrop hidden" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card detail-modal-card">
+      <button type="button" class="modal-close" id="closeDetailModalBtn" aria-label="Tutup">&times;</button>
+      <div id="productDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN PORTAL MODAL (LOGIN + FULL DASHBOARD)
+  ========================================================= -->
+  <div class="modal-backdrop hidden" id="adminPortalModal" role="dialog" aria-modal="true" aria-labelledby="adminPortalTitle">
+    <div class="modal-card admin-modal-card">
+      <div class="admin-modal-header">
+        <div>
+          <span class="section-eyebrow">Osmocheese Management</span>
+          <h2 id="adminPortalTitle">Admin Dashboard</h2>
+        </div>
+        <div class="admin-header-actions">
+          <span class="db-status-badge" id="dbModeBadge">Local + Cloud Ready</span>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="adminLogoutBtn">Logout</button>
+          <button type="button" class="modal-close static" id="closeAdminModalBtn" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+
+    <!-- STEP 1: ADMIN LOGIN VIEW -->
+    <div id="adminLoginView" class="admin-login-box">
+      <div class="login-intro">
+        <h3>Administrator Login</h3>
+        <p>Masuk untuk mengelola katalog produk, mengubah harga secara dinamis, menambah testimoni, dan mengatur nomor WhatsApp toko.</p>
+      </div>
+
+      <form id="adminLoginForm" class="form-stack">
+        <div class="form-group">
+          <label for="adminEmailInput">Email Administrator</label>
+          <input type="email" id="adminEmailInput" required placeholder="Masukkan email admin" />
+        </div>
+        <div class="form-group">
+          <label for="adminPasswordInput">Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="••••••••" />
+        </div>
+        <p class="form-error hidden" id="adminLoginError"></p>
+        <button type="submit" class="btn btn-primary w-full">Masuk ke Dashboard</button>
+      </form>
+    </div>
+
+      <!-- STEP 2: AUTHENTICATED ADMIN DASHBOARD VIEW -->
+      <div id="adminDashboardView" class="hidden">
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-admin-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-admin-tab="products">Manage Products</button>
+          <button type="button" class="admin-tab" data-admin-tab="testimonials">Testimonials</button>
+          <button type="button" class="admin-tab" data-admin-tab="settings">Store &amp; Database Settings</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div class="admin-panel" id="tab-overview">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Produk</span>
+              <strong class="stat-value" id="statTotalProducts">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Produk Tersedia</span>
+              <strong class="stat-value text-ocean" id="statAvailableProducts">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Stok Habis</span>
+              <strong class="stat-value text-muted" id="statOutProducts">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Best Sellers</span>
+              <strong class="stat-value text-deep" id="statBestSellers">0</strong>
+            </div>
+          </div>
+
+          <div class="overview-summary-card">
+            <h4>Ringkasan Katalog &amp; Harga Aktif</h4>
+            <p class="text-sm text-muted mb-3">Setiap perubahan harga atau varian di tab <strong>Manage Products</strong> langsung memperbarui tampilan toko, detail produk, dan pesan otomatis WhatsApp.</p>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga Utama</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MANAGE PRODUCTS -->
+        <div class="admin-panel hidden" id="tab-products">
+          <div class="panel-toolbar">
+            <div>
+              <h4>Kelola Produk &amp; Harga Dinamis</h4>
+              <p class="text-sm text-muted">Tambah, edit harga/varian, atau hapus produk tanpa menyentuh kode.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="showAddProductFormBtn">+ Add Product</button>
+          </div>
+
+          <!-- Add / Edit Product Form Drawer -->
+          <form id="productEditorForm" class="editor-card hidden">
+            <div class="editor-header">
+              <h5 id="productEditorTitle">Tambah Produk Baru</h5>
+              <button type="button" class="btn btn-secondary btn-sm" id="cancelProductEditBtn">Batal</button>
+            </div>
+
+            <input type="hidden" id="editProductId" />
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prodName">Nama Produk *</label>
+                <input type="text" id="prodName" required placeholder="Contoh: Canva Pro Private" />
+              </div>
+
+              <div class="form-group">
+                <label for="prodCategory">Kategori *</label>
+                <select id="prodCategory" required>
+                  <option value="Canva Premium">Canva Premium</option>
+                  <option value="Editing Apps">Editing Apps</option>
+                  <option value="Streaming &amp; Entertainment">Streaming &amp; Entertainment</option>
+                  <option value="Digital Templates">Digital Templates</option>
+                  <option value="Other Digital Products">Other Digital Products</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="prodPrice">Harga Utama (Rp) *</label>
+                <input type="number" id="prodPrice" required min="0" step="500" placeholder="15000" />
+              </div>
+
+              <div class="form-group">
+                <label for="prodDuration">Durasi / Varian Utama *</label>
+                <input type="text" id="prodDuration" required placeholder="Contoh: 1 Bulan / Lifetime" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prodDescription">Deskripsi Produk *</label>
+              <textarea id="prodDescription" rows="2" required placeholder="Jelaskan fitur utama produk secara jelas..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="prodVariants">Daftar Varian &amp; Harga (Opsional — 1 baris per varian: <code>Nama Varian | Harga</code>)</label>
+              <textarea id="prodVariants" rows="3" placeholder="1 Bulan | 15000&#10;3 Bulan | 35000&#10;1 Tahun | 85000"></textarea>
+              <small class="help-text">Jika diisi, pembeli dapat memilih varian di detail produk dan harga otomatis menyesuaikan.</small>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prodImage">URL Gambar Produk (Opsional)</label>
+                <input type="url" id="prodImage" placeholder="https://... (kosongkan untuk mockup ocean blue otomatis)" />
+              </div>
+
+              <div class="form-group toggles-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="prodAvailable" checked />
+                  <span>Tersedia (Available)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="prodBestSeller" />
+                  <span>Tandai Best Seller</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="editor-footer">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+
+          <!-- Product List Table -->
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga &amp; Varian</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: TESTIMONIALS -->
+        <div class="admin-panel hidden" id="tab-testimonials">
+          <div class="panel-toolbar">
+            <div>
+              <h4>Kelola Testimoni Pelanggan</h4>
+              <p class="text-sm text-muted">Tambahkan ulasan asli pelanggan setelah transaksi selesai.</p>
+            </div>
+          </div>
+
+          <form id="testimonialForm" class="editor-card">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="testiName">Nama Pelanggan *</label>
+                <input type="text" id="testiName" required placeholder="Contoh: Nabila R." />
+              </div>
+              <div class="form-group">
+                <label for="testiProduct">Produk yang Dibeli *</label>
+                <input type="text" id="testiProduct" required placeholder="Contoh: Canva Pro 1 Tahun" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="testiMessage">Isi Testimoni *</label>
+              <textarea id="testiMessage" rows="2" required placeholder="Tulis ulasan asli dari pelanggan..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">+ Tambah Testimoni</button>
+          </form>
+
+          <div id="adminTestimonialsList" class="admin-testi-list"></div>
+        </div>
+
+        <!-- TAB 4: STORE & DATABASE SETTINGS -->
+        <div class="admin-panel hidden" id="tab-settings">
+          <form id="storeSettingsForm" class="editor-card">
+            <h4>Pengaturan Toko &amp; WhatsApp Admin</h4>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="settingWaNumber">Nomor WhatsApp Admin (Format Internasional tanpa +)</label>
+                <input type="text" id="settingWaNumber" required placeholder="6281234567890" />
+              </div>
+              <div class="form-group">
+                <label for="settingIgHandle">Username Instagram</label>
+                <input type="text" id="settingIgHandle" required placeholder="@osmocheese" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="settingIgUrl">Link Profil Instagram</label>
+              <input type="url" id="settingIgUrl" required placeholder="https://instagram.com/osmocheese" />
+            </div>
+            <div class="form-group">
+              <label for="settingHeroTagline">Tagline Hero Section</label>
+              <input type="text" id="settingHeroTagline" required placeholder="Curated Ocean Blue Digital Boutique" />
+            </div>
+
+            <hr class="divider" />
+
+            <h4>Integrasi Database Supabase (Opsional — Cloud Sync)</h4>
+            <p class="text-sm text-muted mb-2">Masukkan URL dan Anon Key proyek Supabase kamu (jalankan file <code>supabase-schema.sql</code> terlebih dahulu) agar perubahan produk dan harga tersimpan permanen di cloud.</p>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="settingSupabaseUrl">Supabase Project URL</label>
+                <input type="url" id="settingSupabaseUrl" placeholder="https://xyzcompany.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label for="settingSupabaseKey">Supabase Anon Public Key</label>
+                <input type="text" id="settingSupabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+              </div>
+            </div>
+
+            <div class="editor-footer">
+              <button type="submit" class="btn btn-primary">Save Store Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
